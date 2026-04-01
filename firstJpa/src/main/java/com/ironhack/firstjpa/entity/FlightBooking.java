@@ -45,4 +45,5 @@ public class FlightBooking {
     public void setBookingId(int bookingId) {
         this.bookingId = bookingId;
     }
+
 }
