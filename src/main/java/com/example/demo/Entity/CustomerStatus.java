@@ -1,9 +1,7 @@
-package Entity;
+package com.example.demo.Entity;
 
-public enum CustomerStatus {
-            "Gold",
-            "Silver",
-            "None"
-
-
+public enum CustomerStatus{
+            Gold,
+            Silver,
+            None
 }
