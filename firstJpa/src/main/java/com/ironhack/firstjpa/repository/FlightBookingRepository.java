@@ -11,6 +11,6 @@ import java.util.List;
 @Repository
 public interface FlightBookingRepository extends JpaRepository<FlightBooking,Integer>
 {
-    List<FlightBooking> findByCustomer(Customer customer);
-    List<FlightBooking> findByFlight(Flight flight);
+    List<FlightBooking> findByCustomerId(int customerId);
+    List<FlightBooking> findByFlightId(int flightId);
 }
