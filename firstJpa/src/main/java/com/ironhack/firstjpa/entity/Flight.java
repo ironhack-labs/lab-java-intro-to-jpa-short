@@ -9,6 +9,7 @@ public class Flight {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="flight_id")
     private int flightId;
 
     @Column(unique = true,nullable = false)
