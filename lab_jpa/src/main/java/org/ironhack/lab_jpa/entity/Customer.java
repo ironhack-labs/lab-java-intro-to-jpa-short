@@ -15,6 +15,7 @@ public class Customer {
     @Column(nullable = false,length = 100)
     private String customerName;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false,length = 100)
     private CustomerStatus customerStatus;
 
@@ -23,7 +24,7 @@ public class Customer {
 
     Customer() {}
 
-    Customer( String customerName, CustomerStatus customerStatus, int totalCustomerMileage) {
+    public Customer(String customerName, CustomerStatus customerStatus, int totalCustomerMileage) {
         this.customerName = customerName;
         this.customerStatus = customerStatus;
         this.totalCustomerMileage = totalCustomerMileage;

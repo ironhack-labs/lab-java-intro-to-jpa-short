@@ -19,7 +19,7 @@ public class FlightBooking {
 
     FlightBooking(){}
 
-    FlightBooking( Long customerId, Long flightId) {
+    public FlightBooking(Long customerId, Long flightId) {
         this.customerId = customerId;
         this.flightId = flightId;
     }
