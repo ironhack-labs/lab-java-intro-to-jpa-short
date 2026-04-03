@@ -20,9 +20,9 @@ public class DataLoader {
                                FlightBookingRepository bookingRepo) {
         return args -> {
 
-            Customer c1 = new Customer("John Doe", CustomerStatus.GOLD, 50000);
-            Customer c2 = new Customer("Jane Smith", CustomerStatus.SILVER, 30000);
-            Customer c3 = new Customer("Michael Brown", CustomerStatus.NONE, 20000);
+            Customer c1 = new Customer("John Doe", CustomerStatus.GOLD, 500000);
+            Customer c2 = new Customer("Jane Smith", CustomerStatus.SILVER, 300000);
+            Customer c3 = new Customer("Michael Brown", CustomerStatus.NONE, 200000);
 
             customerRepo.save(c1);
             customerRepo.save(c2);
