@@ -5,7 +5,7 @@ package com.example.demo.model;
  * Stored as STRING in the database for readability.
  */
 public enum CustomerStatus {
-    Gold,
-    Silver,
-    None
+    GOLD,
+    SILVER,
+    NONE
 }

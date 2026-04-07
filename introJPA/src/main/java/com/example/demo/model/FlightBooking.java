@@ -3,9 +3,8 @@ package com.example.demo.model;
 import jakarta.persistence.*;
 
 /**
- * FlightBooking is the join entity representing a booking made by a customer for a specific flight.
- * This creates a many-to-many relationship between Customer and Flight with an explicit join table.
- * Foreign key constraints are defined via @JoinColumn.
+ * FlightBooking entity - Simple version as requested by the lab.
+ * Only stores customerId and flightId as Integer fields (no @ManyToOne relationships).
  */
 @Entity
 @Table(name = "flight_bookings")
@@ -16,64 +15,28 @@ public class FlightBooking {
     @Column(name = "booking_id")
     private Integer bookingId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "customer_id",
-            nullable = false,
-            foreignKey = @ForeignKey(name = "fk_flightbooking_customer"))
-    private Customer customer;   // Reference to Customer entity
+    @Column(name = "customer_id", nullable = false)
+    private Integer customerId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "flight_id",
-            nullable = false,
-            foreignKey = @ForeignKey(name = "fk_flightbooking_flight"))
-    private Flight flight;       // Reference to Flight entity
+    @Column(name = "flight_id", nullable = false)
+    private Integer flightId;
 
-    // Empty constructor required by Hibernate
-    public FlightBooking() {
-    }
+    // Empty constructor for Hibernate
+    public FlightBooking() {}
 
-    // Parameterized constructor as requested (using IDs for simplicity in some cases)
+    // Parameterized constructor
     public FlightBooking(Integer customerId, Integer flightId) {
-        // Note: In real usage we set full entities, but constructor accepts IDs if needed
-        // For JPA it's better to set entities, but we follow the exact requirement
-        this.customer = new Customer();
-        this.customer.setCustomerId(customerId);
-
-        this.flight = new Flight();
-        this.flight.setFlightId(flightId);
+        this.customerId = customerId;
+        this.flightId = flightId;
     }
 
     // Getters and Setters
-    public Integer getBookingId() {
-        return bookingId;
-    }
+    public Integer getBookingId() { return bookingId; }
+    public void setBookingId(Integer bookingId) { this.bookingId = bookingId; }
 
-    public void setBookingId(Integer bookingId) {
-        this.bookingId = bookingId;
-    }
+    public Integer getCustomerId() { return customerId; }
+    public void setCustomerId(Integer customerId) { this.customerId = customerId; }
 
-    public Customer getCustomer() {
-        return customer;
-    }
-
-    public void setCustomer(Customer customer) {
-        this.customer = customer;
-    }
-
-    public Flight getFlight() {
-        return flight;
-    }
-
-    public void setFlight(Flight flight) {
-        this.flight = flight;
-    }
-
-    // Helper methods to get IDs directly (useful for some queries)
-    public Integer getCustomerId() {
-        return customer != null ? customer.getCustomerId() : null;
-    }
-
-    public Integer getFlightId() {
-        return flight != null ? flight.getFlightId() : null;
-    }
+    public Integer getFlightId() { return flightId; }
+    public void setFlightId(Integer flightId) { this.flightId = flightId; }
 }
